@@ -2,11 +2,13 @@
 
 ## Overview
 
-This project implements a reusable **AMBA APB4 Verification IP (VIP)** using SystemVerilog and UVM 1.2.
+## Overview
 
-The project focuses on verifying APB master-slave communication through transaction generation, protocol monitoring, checking, assertions, and functional coverage.
+This project implements a UVM-based verification environment for the **AMBA APB4 protocol** using SystemVerilog and UVM 1.2.
 
-The verification environment was initially developed using a layered SystemVerilog testbench and subsequently migrated to a UVM-based architecture.
+The environment verifies APB master-slave communication through transaction generation, protocol monitoring, transaction-level checking, SystemVerilog assertions, and functional coverage.
+
+The verification environment supports directed and constrained-random testing of APB transactions, including read, write, wait-state, and error scenarios.
 ## APB Simulation Waveform
 
 The waveform below shows APB bus activity during simulation, including
