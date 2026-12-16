@@ -7,6 +7,13 @@ This project implements a reusable **AMBA APB4 Verification IP (VIP)** using Sys
 The project focuses on verifying APB master-slave communication through transaction generation, protocol monitoring, checking, assertions, and functional coverage.
 
 The verification environment was initially developed using a layered SystemVerilog testbench and subsequently migrated to a UVM-based architecture.
+## APB Simulation Waveform
+
+The waveform below shows APB bus activity during simulation, including
+address, read/write control, data transfer, and wait-state behaviour.
+
+![APB Protocol Waveform](results/apb_protocol_waveform.png)
+
 
 ## Key Features
 
@@ -54,6 +61,53 @@ The APB UVM regression was executed using **EDA Playground with Synopsys VCS and
 - SystemVerilog Assertions (SVA)
 - EDA Playground
 
+## Repository Structure
+
+```text
+APB-UVM-Verification/
+│
+├── design.sv
+├── testbench.sv
+├── apb_assertions.sv
+├── run.bash
+│
+├── apb_transaction.sv
+├── apb_vip_config.sv
+├── apb_address_db.sv
+│
+├── apb_master_agent.sv
+├── apb_master_driver.sv
+├── apb_master_sequencer.sv
+│
+├── apb_slave_agent.sv
+├── apb_slave_driver.sv
+├── apb_slave_model.sv
+│
+├── apb_monitor.sv
+├── apb_subscriber.sv
+├── apb_scoreboard.sv
+├── apb_env.sv
+│
+├── apb_base_sequence.sv
+├── apb_write_sequence.sv
+├── apb_read_sequence.sv
+├── apb_write_read_sequence.sv
+├── apb_random_sequence.sv
+├── apb_error_sequence.sv
+│
+├── apb_base_test.sv
+├── apb_write_test.sv
+├── apb_read_test.sv
+├── apb_write_read_test.sv
+├── apb_random_test.sv
+├── apb_error_test.sv
+├── apb_regression_test.sv
+│
+└── results/
+    ├── apb_protocol_waveform.png
+    ├── functional_coverage.png
+    ├── total_coverage_summary.png
+    └── uvm_report_summary.png
 ## Simulation and Execution
 
 The project was developed and simulated using EDA Playground with Synopsys VCS and UVM 1.2.
