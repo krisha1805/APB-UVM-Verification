@@ -1,2 +1,79 @@
-# APB-UVM-Verification
-UVM-based Verification IP for AMBA APB using SystemVerilog, including constrained-random stimulus, assertions and functional coverage.
+# APB Protocol Verification IP using SystemVerilog and UVM
+
+## Overview
+
+This project implements a reusable **AMBA APB4 Verification IP (VIP)** using SystemVerilog and UVM 1.2.
+
+The project focuses on verifying APB master-slave communication through transaction generation, protocol monitoring, checking, assertions, and functional coverage.
+
+The verification environment was initially developed using a layered SystemVerilog testbench and subsequently migrated to a UVM-based architecture.
+
+## Key Features
+
+- APB master and slave RTL design.
+- Memory-mapped registers supporting read and write operations.
+- Support for wait states (`PREADY`), byte strobes (`PSTRB`), and error responses (`PSLVERR`).
+- Directed and constrained-random transaction generation.
+- Read, write, write-read, random, and error test scenarios.
+- SystemVerilog Assertions (SVA) for protocol checking.
+- UVM scoreboard for transaction-level checking.
+- Functional coverage using UVM covergroups.
+
+## UVM Architecture
+
+The verification environment consists of the following components:
+
+- **Sequences and Sequencer:** Generate and control APB transactions.
+- **Drivers:** Drive transactions onto the APB interface.
+- **Monitor:** Observes and publishes completed transactions.
+- **Scoreboard:** Compares actual and expected responses.
+- **Subscriber:** Collects functional coverage.
+- **Environment:** Integrates the master agent, slave agent, scoreboard, and subscriber.
+
+## Simulation Results
+
+The APB UVM regression was executed using **EDA Playground with Synopsys VCS and UVM 1.2**. Coverage analysis was performed using Synopsys URG.
+
+| Metric | Result |
+|---|---:|
+| Functional Coverage | 100% |
+| Line Coverage | 100% |
+| Combined Assertion Coverage | 90% |
+| Overall Coverage Score | 96.67% |
+| UVM Errors | 0 |
+| UVM Fatal Errors | 0 |
+
+*Note: Branch and condition coverage were not reported in the generated coverage database. The APB verification hierarchy achieved 100% assertion coverage.*
+
+## Tools and Technologies
+
+- SystemVerilog
+- UVM 1.2
+- Synopsys VCS
+- Synopsys URG
+- SystemVerilog Assertions (SVA)
+- EDA Playground
+
+## Simulation and Execution
+
+The project was developed and simulated using EDA Playground with Synopsys VCS and UVM 1.2.
+
+The provided `run.bash` script documents the compilation, simulation, and coverage-report generation flow for users with a locally configured Synopsys VCS and URG environment.
+
+To execute locally:
+
+```bash
+chmod +x run.bash
+./run.bash
+```
+
+The script compiles the design, runs the APB UVM regression, collects coverage, and generates a coverage report in the `urgReport/` directory.
+
+## Repository Contents
+
+- `design.sv` – APB RTL, interface, and UVM package.
+- `testbench.sv` – Top-level testbench.
+- `apb_assertions.sv` – APB protocol assertions.
+- Supporting SystemVerilog files – UVM components, sequences, tests, and coverage.
+- `run.bash` – Compilation, simulation, and coverage script.
+- `results/` – Simulation and coverage screenshots.
