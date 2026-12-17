@@ -2,9 +2,6 @@
 
 ## Overview
 
-## Overview
-
-## Overview
 
 This project implements a **UVM-based Verification IP (VIP) for the AMBA APB4 protocol** using SystemVerilog and UVM 1.2.
 
